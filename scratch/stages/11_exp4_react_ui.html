@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>CUSTOMER MANAGEMENT SYSTEM - EXP 4</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b0f19;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .cad-top-bar {
+      height: 54px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .top-bar-left, .top-bar-right { display: flex; align-items: center; gap: 20px; }
+    .app-identity { display: flex; align-items: center; gap: 12px; }
+    .cad-logo-mark { color: #38bdf8; }
+    .system-title { font-size: 14px; font-weight: 700; color: #f8fafc; letter-spacing: 0.05em; }
+    .system-subtitle { font-size: 11px; color: #64748b; font-family: monospace; display: block; }
+    .app-nav-tabs { display: flex; gap: 6px; }
+    .nav-tab {
+      padding: 4px 10px; font-size: 12px; font-weight: 600; color: #94a3b8; text-decoration: none;
+      border: 1px solid transparent; border-radius: 4px;
+    }
+    .nav-tab.active { background: #1e293b; color: #38bdf8; border-color: #334155; }
+    .system-hud { display: flex; align-items: center; gap: 12px; }
+    .hud-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: monospace; }
+    .hud-label { color: #64748b; }
+    .hud-val { color: #38bdf8; font-weight: 700; }
+    .hud-val.text-green { color: #10b981; }
+    .hud-val.text-amber { color: #f59e0b; }
+    .param-ribbon {
+      height: 38px;
+      background: #090d16;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+      font-size: 12px;
+      font-family: monospace;
+      color: #94a3b8;
+    }
+    .ribbon-item { display: flex; align-items: center; gap: 6px; }
+    .ribbon-val {
+      background: #111827;
+      padding: 2px 8px;
+      border: 1px solid #1e293b;
+      border-radius: 3px;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .cad-workspace-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      height: calc(1080px - 54px - 38px - 38px);
+    }
+    .cad-dock {
+      width: 440px;
+      background: #0f172a;
+      border-right: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .cad-dock-right {
+      border-right: none;
+      border-left: 1px solid #1e293b;
+      width: 500px;
+    }
+    .dock-panel {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      padding: 14px;
+    }
+    .dock-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .panel-title { font-size: 13px; font-weight: 700; color: #f8fafc; display: flex; align-items: center; gap: 8px; }
+    .panel-badge { font-size: 10px; font-family: monospace; padding: 2px 6px; background: #1e293b; color: #94a3b8; border-radius: 3px; }
+    .cad-viewport {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #080c14;
+      background-image:
+        linear-gradient(rgba(30, 41, 59, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
+      background-size: 20px 20px;
+      position: relative;
+    }
+    .cad-bottom-strip {
+      height: 38px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 12px;
+      font-family: monospace;
+      color: #64748b;
+    }
+    .strip-left, .strip-right { display: flex; align-items: center; gap: 12px; }
+    .strip-status-indicator { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-label { font-size: 11px; font-weight: 600; color: #94a3b8; display: flex; justify-content: space-between; }
+    .form-input, .form-select {
+      background: #0b0f19;
+      border: 1px solid #1e293b;
+      border-radius: 3px;
+      color: #f8fafc;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .form-input:focus, .form-select:focus { outline: none; border-color: #38bdf8; }
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .update-feedback-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 4px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+    }
+    .update-banner-icon { color: #10b981; flex-shrink: 0; }
+    .update-banner-content { flex: 1; }
+    .update-banner-title { font-size: 13px; font-weight: 600; color: #10b981; }
+    .update-banner-meta { font-size: 11px; color: #94a3b8; font-family: monospace; margin-top: 2px; }
+    .update-count-pill {
+      background: #10b981;
+      color: #022c22;
+      font-weight: 700;
+      font-size: 11px;
+      font-family: monospace;
+      padding: 3px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .telemetry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric-badge {
+      background: #0b0f19;
+      border: 1px solid #1e293b;
+      padding: 8px 10px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-label { font-size: 10px; color: #64748b; font-family: monospace; text-transform: uppercase; }
+    .metric-value { font-size: 15px; font-weight: 700; color: #f8fafc; font-family: monospace; }
+    .highlight-green { color: #10b981; }
+    .highlight-amber { color: #f59e0b; }
+    .highlight-cyan { color: #38bdf8; }
+    /* Table styling */
+    .cad-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .cad-table th {
+      background: #090d16;
+      color: #64748b;
+      font-family: monospace;
+      font-size: 11px;
+      text-align: left;
+      padding: 6px 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .cad-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #111827;
+      color: #94a3b8;
+    }
+    .cad-table tr:hover, .cad-table tr.selected {
+      background: rgba(56, 189, 248, 0.08);
+      color: #f8fafc;
+    }
+    .cad-table tr.selected td { color: #f8fafc; }
+    .badge-id { font-family: monospace; color: #38bdf8; font-weight: 700; }
+    .badge-count {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: 10px;
+      border-radius: 2px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #10b981;
+      font-weight: 700;
+    }
+    .badge-count-zero {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: 10px;
+      border-radius: 2px;
+      background: rgba(100, 116, 139, 0.15);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      color: #94a3b8;
+    }
+    /* Editor Styles */
+    .editor-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #0d1117;
+      padding: 24px 32px;
+      overflow-y: auto;
+    }
+    .editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .editor-tab {
+      background: #161b22;
+      color: #58a6ff;
+      font-family: monospace;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-top: 2px solid #58a6ff;
+      border-left: 1px solid #30363d;
+      border-right: 1px solid #30363d;
+    }
+    .editor-body {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #c9d1d9;
+    }
+    .ln { color: #484f58; width: 36px; display: inline-block; user-select: none; }
+    .prop { color: #7ee787; }
+    .str { color: #a5d6ff; }
+    .num { color: #79c0ff; }
+    .kw { color: #ff7b72; font-weight: 600; }
+    .fn { color: #d2a8ff; }
+    .com { color: #8b949e; font-style: italic; }
+  </style>
+</head>
+<body>
+  <header class="cad-top-bar">
+    <div class="top-bar-left">
+      <div class="app-identity">
+        <svg class="cad-logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 9h18M9 21V9"/>
+        </svg>
+        <div>
+          <span class="system-title">CUSTOMER MANAGEMENT SYSTEM - EXP 4</span>
+          <span class="system-subtitle">REACT STATE & PROPS REGISTRY (LAB 4 COMBINED)</span>
+        </div>
+      </div>
+      <nav class="app-nav-tabs">
+        <a class="nav-tab ">Exp 1</a>
+        <a class="nav-tab ">Exp 2</a>
+        <a class="nav-tab ">Exp 3</a>
+        <a class="nav-tab active">Exp 4 (React)</a>
+      </nav>
+    </div>
+    <div class="top-bar-right">
+      <div class="system-hud"><div class="hud-item"><span class="hud-label">REACT</span><span class="hud-val text-green">18.2</span></div><div class="hud-item"><span class="hud-label">PORT</span><span class="hud-val">3000</span></div></div>
+    </div>
+  </header>
+  
+  <div class="param-ribbon">
+    <div class="ribbon-item"><span>Framework:</span><span class="ribbon-val" style="color: #38bdf8;">React 18 &bull; State &amp; Props</span></div>
+    <div class="ribbon-item"><span>Active User:</span><span class="ribbon-val">Ishan Timalsina (CUST001)</span></div>
+    <div class="ribbon-item"><span>Sequential ID Engine:</span><span class="ribbon-val" style="color: #10b981;">CUST001 &ndash; CUST006</span></div>
+    <div class="ribbon-item"><span>Current State:</span><span class="ribbon-val">useState(0) Active</span></div>
+  </div>
+  <main class="cad-workspace-body">
+    <aside class="cad-dock cad-dock-left">
+      <div class="dock-panel">
+        <div class="dock-panel-header">
+          <div class="panel-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Update Customer: CUST001</span>
+          </div>
+          <span class="panel-badge" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">EDITING MODE</span>
+        </div>
+        <form>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><span>Customer ID (Immutable)</span></label>
+              <input type="text" class="form-input" value="CUST001" readonly style="color: #38bdf8; font-weight: bold; background: #080c14;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span>Username (Immutable)</span></label>
+              <input type="text" class="form-input" value="ishan_timalsina" readonly style="color: #94a3b8; background: #080c14;" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><span>Customer Name (via Props)</span></label>
+              <input type="text" class="form-input" value="Ishan Timalsina" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span>Phone Number</span></label>
+              <input type="tel" class="form-input" value="9876543210" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label class="form-label"><span>Email Address</span></label>
+            <input type="email" class="form-input" value="ishan.timalsina@dininghall.studio" />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><span>Event Date</span></label>
+              <input type="date" class="form-input" value="2026-11-27" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span>Event Day</span></label>
+              <select class="form-select">
+                <option>Thursday</option>
+                <option selected>Friday</option>
+                <option>Saturday</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><span>Tables Count</span></label>
+              <input type="number" class="form-input" value="14" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span>Chairs / Table</span></label>
+              <input type="number" class="form-input" value="6" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><span>Hall Width (m)</span></label>
+              <input type="number" class="form-input" value="24" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span>Hall Length (m)</span></label>
+              <input type="number" class="form-input" value="22" />
+            </div>
+          </div>
+          <button type="button" class="btn-action" style="background: #0284c7; color: #fff; margin-top: 10px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Update Customer Record (Calls update-count function)
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <section class="cad-viewport">
+      <div style="padding: 12px 20px; background: #0f172a; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13px; font-weight: 700; color: #38bdf8;">[DINING HALL VISUALIZER] CUST001 : Ishan Timalsina</span>
+        <span style="font-family: monospace; font-size: 11.5px; color: #10b981;">14 Tables &bull; 6 Chairs/Tbl &bull; 84 Seats &bull; 24m × 22m</span>
+      </div>
+      <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px;">
+        <div style="width: 740px; height: 460px; border: 2px solid #38bdf8; background: rgba(15, 23, 42, 0.65); display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); gap: 14px; padding: 20px; box-shadow: 0 0 30px rgba(56, 189, 248, 0.12);">
+          
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-1
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-2
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-3
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-4
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-5
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-6
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-7
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-8
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-9
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-10
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-11
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-12
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-13
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 4px; padding: 10px;">
+        <div style="width: 48px; height: 30px; background: #38bdf8; color: #0b0f19; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; border-radius: 2px;">
+          T-14
+        </div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; margin-top: 4px;">6 Chairs</span>
+      </div>
+    
+        </div>
+      </div>
+    </section>
+
+    <aside class="cad-dock cad-dock-right">
+      <div class="dock-panel">
+        <div class="dock-panel-header">
+          <div class="panel-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Customer Registry (State &amp; Props)</span>
+          </div>
+          <span class="panel-badge" style="color: #10b981;">5 CUSTOMERS LOADED</span>
+        </div>
+        <table class="cad-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>NAME / USERNAME</th>
+              <th>DATE</th>
+              <th>UPDATES</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="selected">
+              <td><span class="badge-id">CUST001</span></td>
+              <td><strong>Ishan Timalsina</strong><br/><span style="font-size:10.5px; color:#64748b;">@ishan_timalsina</span></td>
+              <td>2026-11-27</td>
+              <td><span class="badge-count">0 times</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge-id">CUST002</span></td>
+              <td><strong>David Miller</strong><br/><span style="font-size:10.5px; color:#64748b;">@david_miller</span></td>
+              <td>2026-11-26</td>
+              <td><span class="badge-count-zero">0 times</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge-id">CUST003</span></td>
+              <td><strong>Elena Rostova</strong><br/><span style="font-size:10.5px; color:#64748b;">@elena_rostova</span></td>
+              <td>2026-11-27</td>
+              <td><span class="badge-count-zero">0 times</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge-id">CUST004</span></td>
+              <td><strong>Marcus Vance</strong><br/><span style="font-size:10.5px; color:#64748b;">@marcus_vance</span></td>
+              <td>2026-11-28</td>
+              <td><span class="badge-count-zero">0 times</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge-id">CUST006</span></td>
+              <td><strong>Zack Taylor</strong><br/><span style="font-size:10.5px; color:#64748b;">@zack_taylor</span></td>
+              <td>2026-11-19</td>
+              <td><span class="badge-count-zero">0 times</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dock-panel">
+        <div class="dock-panel-header">
+          <div class="panel-title"><span>React State &amp; Props Telemetry</span></div>
+          <span class="panel-badge">INSPECTOR</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="metric-badge">
+            <span class="metric-label">React State Hook</span>
+            <span class="metric-value highlight-cyan">useState(0)</span>
+          </div>
+          <div class="metric-badge">
+            <span class="metric-label">Props Name</span>
+            <span class="metric-value" style="font-size: 13px;">Ishan Timalsina</span>
+          </div>
+          <div class="metric-badge">
+            <span class="metric-label">Username Rule</span>
+            <span class="metric-value highlight-green" style="font-size: 12px;">Non-Numeric [PASS]</span>
+          </div>
+          <div class="metric-badge">
+            <span class="metric-label">ID Generator</span>
+            <span class="metric-value highlight-amber">Sequential</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="cad-bottom-strip">
+    <div class="strip-left">
+      <div class="strip-status-indicator"></div>
+      <span>SYSTEM ONLINE: REST CRUD &bull; REACT STATE (useState) &bull; SEQUENTIAL ID ENGINE</span>
+      <span>ACTIVE CANDIDATE: ISHAN TIMALSINA (24BTRCN097)</span>
+    </div>
+    <div class="strip-right">
+      <span style="color:#64748b;">Privacy Policy</span>
+      <span style="color:#64748b;">Terms &amp; Conditions</span>
+    </div>
+  </footer>
+</body>
+</html>

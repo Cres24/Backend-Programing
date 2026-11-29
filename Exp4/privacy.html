@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Dining Hall Management System</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .legal-container {
+      max-width: 920px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+    .legal-card {
+      background: #131d31;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .legal-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .legal-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .legal-meta {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .legal-section {
+      margin-bottom: 2rem;
+    }
+    .legal-section h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .legal-section p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+    }
+    .legal-section ul {
+      margin-left: 1.25rem;
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .legal-section li {
+      margin-bottom: 0.4rem;
+    }
+    .back-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-nav:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="brand-wrapper">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18"/>
+              <path d="M9 21V9"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="app-title">Dining Hall Studio <span class="system-badge">System v1.2</span></h1>
+            <p class="app-subtitle">Floor plan layout, seating calculation, and space management</p>
+          </div>
+        </div>
+        <div class="header-stats-bar">
+          <a href="index.html" class="secondary-btn" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; text-decoration: none;">
+            Return to Floor Planner
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="legal-container">
+      <a href="index.html" class="back-nav">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Floor Planner
+      </a>
+
+      <article class="legal-card">
+        <div class="legal-header">
+          <h1 class="legal-title">Privacy Policy</h1>
+          <p class="legal-meta">Effective Date: November 19, 2026 | Application: Dining Hall Management Studio</p>
+        </div>
+
+        <section class="legal-section">
+          <h2>1. Overview and Scope</h2>
+          <p>This Privacy Policy describes how the Dining Hall Management System ("we", "us", or "the application") manages information generated while configuring floor plans, table geometry, seating calculations, and reservation parameters. We are committed to transparency and data minimization.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Information Stored Locally</h2>
+          <p>The client application operates primarily in the browser environment. The following items are maintained exclusively within your browser's LocalStorage:</p>
+          <ul>
+            <li>Hall dimensions: Hall width and depth configuration values.</li>
+            <li>Floor presets: Table count, geometry types (rectangle, round, square), and seat allocations.</li>
+            <li>Table arrangement states: Table status values (available, occupied, reserved) and seat counts per table.</li>
+          </ul>
+          <p>This information is not transmitted to external advertising networks, trackers, or commercial data brokers.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Server Data and Reservations (Exp 2 / Exp 3)</h2>
+          <p>When operating in server-integrated mode, reservation records (including guest identifier, reservation time, party size, and table assignment) are saved directly to the dedicated backend storage (bookings.json). This data is used strictly for fulfilling table reservation requests within the institution or dining facility.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Third-Party Services and Telemetry</h2>
+          <p>This application does not load third-party analytics trackers, advertising scripts, or biometric fingerprinting tools. Web fonts are fetched directly via standard font delivery networks, and all styling assets are self-contained.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Data Retention and Control</h2>
+          <p>You may reset or purge all stored floor plans at any time by clearing your browser cache or clicking "Reset Table Statuses" within the planning interface. In server environments, administrators may audit or purge the bookings file via authorized API calls.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Security Measures</h2>
+          <p>We implement standard sanitization and validation for input fields (dimensions, guest counts, and status changes) to prevent injection risks and state corruption.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Contact Information</h2>
+          <p>For questions regarding data practices or architectural specifications of this dining hall management project, contact the engineering and laboratory administration team.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>Dining Hall Management System</strong>
+          <span>Enterprise Floor Plan & Seating CAD Studio</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Floor Planner</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms and Conditions</a>
+        </div>
+        <div class="footer-copy">
+          <span>Production Deployment Ready. No tracking cookies.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    try {
+      const saved = localStorage.getItem('dining-studio-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+
+</body>
+</html>

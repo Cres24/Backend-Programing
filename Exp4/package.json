@@ -1,0 +1,25 @@
+{
+  "name": "customer-management-system-exp4",
+  "version": "1.0.0",
+  "description": "Experiment 4 - Combined Customer Management System (React State & Props, Full CRUD, Sequential IDs)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "demo": "node demonstration.js"
+  },
+  "keywords": [
+    "react",
+    "express",
+    "customer-management",
+    "crud",
+    "state",
+    "props"
+  ],
+  "author": "Manush Dip Budhathoki (24BTRCN097)",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

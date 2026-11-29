@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="4" fill="#0b1120"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="#334155" stroke-width="1"/>
+  <!-- Central drafting table -->
+  <rect x="9" y="10" width="14" height="12" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Top chair -->
+  <rect x="13" y="5" width="6" height="3.5" rx="1" fill="#64748b"/>
+  <!-- Bottom chair -->
+  <rect x="13" y="23.5" width="6" height="3.5" rx="1" fill="#64748b"/>
+  <!-- Left chair -->
+  <rect x="4" y="13" width="3.5" height="6" rx="1" fill="#64748b"/>
+  <!-- Right chair -->
+  <rect x="24.5" y="13" width="3.5" height="6" rx="1" fill="#64748b"/>
+</svg>

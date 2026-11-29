@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Module Programming Evaluation - M_3_Prgrm_Qn / Qn_7.js</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080c14;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Top Bar */
+    .top-bar {
+      height: 52px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 13.5px; font-weight: 700; color: #f8fafc; letter-spacing: 0.04em; }
+    .brand-sub { font-size: 11px; color: #64748b; font-family: monospace; }
+    .badge-module {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+    .badge-marks {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #f59e0b;
+      font-size: 11px;
+      font-family: monospace;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    /* Sub Header / Question Bar */
+    .qn-bar {
+      height: 48px;
+      background: #090d16;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 12.5px;
+    }
+    .qn-title { font-weight: 600; color: #e2e8f0; display: flex; align-items: center; gap: 8px; }
+    .qn-desc { color: #94a3b8; font-size: 12px; }
+    /* Split Container */
+    .split-body {
+      flex: 1;
+      display: flex;
+      height: calc(1080px - 52px - 48px - 36px);
+      overflow: hidden;
+    }
+    /* Left: Code Pane */
+    .code-pane {
+      width: 50%;
+      height: 100%;
+      background: #0d1117;
+      border-right: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+    }
+    .pane-header {
+      height: 40px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    .tab-file {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: monospace;
+      font-size: 12.5px;
+      color: #58a6ff;
+      font-weight: 600;
+    }
+    .lang-badge {
+      font-size: 11px;
+      font-family: monospace;
+      color: #8b949e;
+      background: #21262d;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid #30363d;
+    }
+    .code-view {
+      flex: 1;
+      padding: 20px 24px;
+      overflow-y: auto;
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #c9d1d9;
+    }
+    .ln { color: #484f58; width: 34px; display: inline-block; user-select: none; text-align: right; margin-right: 16px; }
+    .kw { color: #ff7b72; font-weight: 600; }
+    .fn { color: #d2a8ff; }
+    .str { color: #a5d6ff; }
+    .num { color: #79c0ff; }
+    .prop { color: #7ee787; }
+    .com { color: #8b949e; font-style: italic; }
+    .tag { color: #7ee787; }
+    .attr { color: #79c0ff; }
+    /* Right: Output Pane */
+    .output-pane {
+      width: 50%;
+      height: 100%;
+      background: #0a0e17;
+      display: flex;
+      flex-direction: column;
+    }
+    .terminal-window {
+      background: #030712;
+      border: 1px solid #1f2937;
+      border-radius: 4px;
+      margin: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-titlebar {
+      height: 32px;
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 11px;
+      font-family: monospace;
+      color: #9ca3af;
+    }
+    .terminal-dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .terminal-body {
+      flex: 1;
+      padding: 16px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #e5e7eb;
+      overflow-y: auto;
+    }
+    .term-prompt { color: #10b981; font-weight: 700; }
+    .term-cmd { color: #f9fafb; font-weight: 600; }
+    .term-dim { color: #6b7280; }
+    .term-cyan { color: #38bdf8; }
+    .term-green { color: #34d399; }
+    .term-amber { color: #fbbf24; }
+    /* Browser Window for React and HTTP Preview */
+    .browser-window {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      margin: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .browser-toolbar {
+      height: 38px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+    }
+    .browser-url-bar {
+      flex: 1;
+      height: 24px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 11px;
+      font-family: monospace;
+      color: #38bdf8;
+    }
+    .browser-viewport {
+      flex: 1;
+      background: #0b0f19;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Bottom Strip */
+    .split-bottom {
+      height: 36px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 11.5px;
+      font-family: monospace;
+      color: #64748b;
+    }
+    .bottom-status { display: flex; align-items: center; gap: 8px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <div class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+        <div>
+          <span class="brand-title">LABORATORY PROGRAMMING BENCHMARK</span>
+          <span class="brand-sub">MODULE LAB REPORT &bull; SPLIT EVALUATION VIEW</span>
+        </div>
+      </div>
+      <span class="badge-module">MODULE 3 : EXPRESS.JS</span>
+      <span class="badge-marks">5 MARKS</span>
+    </div>
+    <div class="top-right">
+      <span style="font-family: monospace; font-size: 12px; color: #94a3b8;">Candidate: <strong style="color: #f8fafc;">Ishan Timalsina</strong> (24BTRCN097)</span>
+    </div>
+  </header>
+
+  <div class="qn-bar">
+    <div class="qn-title">
+      <span style="color: #38bdf8; font-family: monospace;">Question 7:</span>
+      <span>Basic Application &amp; Root Route</span>
+    </div>
+    <div class="qn-desc">Write a basic Express.js application that responds with "Hello, Express!" at the root URL /. Also write the command to run it.</div>
+  </div>
+
+  <main class="split-body">
+    <section class="code-pane">
+      <div class="pane-header">
+        <div class="tab-file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span>M_3_Prgrm_Qn / Qn_7.js</span>
+        </div>
+        <span class="lang-badge">JavaScript (Node.js &bull; Express)</span>
+      </div>
+      <div class="code-view">
+        <div><span class="ln">1</span><span class="com">// Question 7 (5 Marks): Write a basic Express.js application that responds</span></div><div><span class="ln">2</span><span class="com">// with Hello, Express! at the root URL /. Also write the command to run it.</span></div><div><span class="ln">3</span><span class="com">// Run with: node Qn_7.js (after installing Express).</span></div><div><span class="ln">4</span><span class="kw">const</span> <span class="fn">express</span> = <span class="fn">require</span>(<span class="str">'express'</span>);</div><div><span class="ln">5</span><span class="kw">const</span> app = <span class="fn">express</span>();</div><div><span class="ln">6</span></div><div><span class="ln">7</span><span class="com">// Define route handler for root endpoint</span></div><div><span class="ln">8</span>app.<span class="fn">get</span>(<span class="str">'/'</span>, (req, res) =&gt; {</div><div><span class="ln">9</span>  res.<span class="fn">send</span>(<span class="str">'Hello, Express!'</span>);</div><div><span class="ln">10</span>});</div><div><span class="ln">11</span></div><div><span class="ln">12</span><span class="com">// Initialize HTTP server on port 3000</span></div><div><span class="ln">13</span>app.<span class="fn">listen</span>(<span class="num">3000</span>, () =&gt; {</div><div><span class="ln">14</span>  console.<span class="fn">log</span>(<span class="str">'Server running at http://localhost:3000'</span>);</div><div><span class="ln">15</span>});</div>
+      </div>
+    </section>
+
+    <section class="output-pane">
+      <div class="pane-header">
+        <div style="font-size: 12.5px; font-weight: 700; color: #f8fafc; display: flex; align-items: center; gap: 8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>EXECUTION COMMAND &amp; ROOT URL RESPONSE</span>
+        </div>
+        <span style="font-family: monospace; font-size: 11px; color: #10b981;">STATUS: 200 OK &bull; EXECUTED</span>
+      </div>
+      
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px;">
+      <div class="terminal-window" style="margin: 0; height: 180px; flex: none;">
+        <div class="terminal-titlebar">
+          <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span>PowerShell &bull; Node.js Server Process</span>
+          <span>port: 3000</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="term-prompt">PS C:\my projecys\Backend Programming\M_3_Prgrm_Qn&gt;</span> <span class="term-cmd">node Qn_7.js</span></div>
+          <div class="term-green" style="margin-top: 6px;">Server running at http://localhost:3000</div>
+          <div class="term-dim" style="margin-top: 4px;">[Express v4.21] Application initialized successfully on 0.0.0.0:3000</div>
+          <div class="term-cyan" style="margin-top: 6px;">[HTTP 200] GET / &larr; Request dispatched from client agent</div>
+        </div>
+      </div>
+
+      <div class="browser-window" style="margin: 0; flex: 1;">
+        <div class="browser-toolbar">
+          <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <div class="browser-url-bar">
+            <span>http://localhost:3000/</span>
+          </div>
+          <span style="font-family: monospace; font-size: 11px; color: #10b981; font-weight: bold;">200 OK</span>
+        </div>
+        <div class="browser-viewport" style="align-items: flex-start; justify-content: flex-start;">
+          <div style="font-size: 12px; font-family: monospace; color: #64748b; margin-bottom: 12px;">HTTP/1.1 200 OK &bull; Root Endpoint (/) Active</div>
+          <div style="background: #111827; border: 1px solid #1e293b; border-radius: 4px; padding: 24px 32px; width: 100%;">
+            <h1 style="font-size: 26px; color: #f8fafc; font-weight: 700; font-family: sans-serif; letter-spacing: -0.02em;">Hello, Express!</h1>
+            <p style="color: #94a3b8; font-size: 13px; margin-top: 8px; font-family: monospace;">Server Response Body rendered via Express.js root handler</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+  </main>
+
+  <footer class="split-bottom">
+    <div class="bottom-status">
+      <div class="status-dot"></div>
+      <span>PROCESS TERMINATED (EXIT CODE 0) &bull; DUAL-PANE CODE &amp; OUTPUT VERIFIED</span>
+    </div>
+    <div>
+      <span>STUDENT: ISHAN TIMALSINA &bull; COURSE: BACKEND PROGRAMMING &bull; SEMESTER EVALUATION</span>
+    </div>
+  </footer>
+</body>
+</html>

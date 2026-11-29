@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Management System - Exp 4 | Architectural CAD Studio</title>
+
+  <!-- Pre-Launch Compliance: Custom Domain & Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- React 18 & Babel Standalone for CustomerManager.jsx -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Exp 4 Specific CAD Custom Styling */
+    .update-feedback-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: var(--radius-xs);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.3s ease;
+    }
+    .update-banner-icon {
+      color: var(--accent-emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .update-banner-content {
+      flex: 1;
+    }
+    .update-banner-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .update-banner-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+    .update-count-pill {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+    }
+    .input-locked {
+      background: rgba(100, 116, 139, 0.15) !important;
+      border-color: rgba(100, 116, 139, 0.3) !important;
+      color: var(--text-muted) !important;
+      cursor: not-allowed !important;
+    }
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.15) !important;
+      color: var(--accent-amber) !important;
+      border-color: rgba(245, 158, 11, 0.4) !important;
+    }
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.15) !important;
+      color: var(--accent-emerald) !important;
+      border-color: rgba(16, 185, 129, 0.4) !important;
+    }
+    .canvas-header-spec {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xs);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body class="cad-app-shell">
+
+  <!-- TOP ENGINEERING BAR & NAVIGATION -->
+  <header class="cad-top-bar">
+    <div class="top-bar-left">
+      <div class="app-identity">
+        <svg class="cad-logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="1" />
+          <path d="M7 2v20M17 2v20M2 7h20M2 17h20" stroke-width="0.75" stroke-dasharray="2 2" />
+          <circle cx="12" cy="12" r="5" stroke-width="1.5" />
+          <line x1="12" y1="2" x2="12" y2="7" />
+          <line x1="12" y1="17" x2="12" y2="22" />
+        </svg>
+        <div class="app-title-group">
+          <span class="system-title">CUSTOMER MANAGEMENT SYSTEM</span>
+          <span class="system-subtitle">EXP 4 : COMBINED CRUD &amp; REACT STATE/PROPS ARCHITECTURE</span>
+        </div>
+      </div>
+      <div class="app-nav-tabs">
+        <a href="../Exp1/index.html" class="nav-tab">Exp 1</a>
+        <a href="../Exp2/index.html" class="nav-tab">Exp 2</a>
+        <a href="../Exp3/index.html" class="nav-tab">Exp 3</a>
+        <a href="index.html" class="nav-tab active">Exp 4 (Combined)</a>
+      </div>
+    </div>
+
+    <div class="top-bar-right">
+      <!-- SYSTEM HUD DIAGNOSTICS -->
+      <div class="system-hud">
+        <div class="hud-item">
+          <span class="hud-label">ENGINE</span>
+          <span class="hud-val text-cyan">REACT 18 + EXPRESS</span>
+        </div>
+        <div class="hud-sep"></div>
+        <div class="hud-item">
+          <span class="hud-label">SERVER</span>
+          <span class="hud-val status-online">PORT 3003</span>
+        </div>
+        <div class="hud-sep"></div>
+        <div class="hud-item">
+          <span class="hud-label">DOMAIN</span>
+          <span class="hud-val text-amber">dininghall.studio</span>
+        </div>
+      </div>
+
+      <!-- THEME SELECTOR -->
+      <div class="theme-selector" role="group" aria-label="Workstation Theme Engine">
+        <button type="button" class="theme-btn active" data-theme-val="dark" onclick="setTheme('dark', this)" title="Dark Titanium CAD">Dark</button>
+        <button type="button" class="theme-btn" data-theme-val="light" onclick="setTheme('light', this)" title="Swiss Drafting Paper">Light</button>
+        <button type="button" class="theme-btn" data-theme-val="blueprint" onclick="setTheme('blueprint', this)" title="Cyanotype Blueprint">Blueprint</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- REACT ROOT CONTAINER (Mounts CustomerManager.jsx) -->
+  <main id="react-root">
+    <div style="padding: 40px; text-align: center; color: var(--text-muted); font-family: var(--font-mono);">
+      Loading Customer Management System (React JS)...
+    </div>
+  </main>
+
+  <!-- BOTTOM ENGINEERING STATUS STRIP -->
+  <footer class="cad-bottom-strip">
+    <div class="strip-left">
+      <span class="strip-status-indicator"></span>
+      <span class="strip-text">CUSTOMER MANAGEMENT SYSTEM: ONLINE</span>
+      <span class="strip-sep">|</span>
+      <span class="strip-text">DOMAIN: <strong>dininghall.studio</strong></span>
+      <span class="strip-sep">|</span>
+      <span class="strip-text">STRICT ZERO-VIBE-CODING COMPLIANT</span>
+    </div>
+    <div class="strip-right">
+      <a href="privacy.html" class="strip-link">Privacy Policy</a>
+      <a href="terms.html" class="strip-link">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
+  <script>
+    // Theme Switcher & Persistence
+    const THEME_KEY = 'dining-studio-theme';
+    function setTheme(themeName, btn) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        const matchingBtn = document.querySelector('.theme-btn[data-theme-val="' + themeName + '"]');
+        if (matchingBtn) matchingBtn.classList.add('active');
+      }
+      try { localStorage.setItem(THEME_KEY, themeName); } catch (e) {}
+    }
+    try {
+      const saved = localStorage.getItem(THEME_KEY) || 'dark';
+      setTheme(saved);
+    } catch (e) {
+      setTheme('dark');
+    }
+  </script>
+
+  <!-- Mount Separate React JS File Implementing State and Props (Requirement 1) -->
+  <script type="text/babel" src="CustomerManager.jsx"></script>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>CODE EDITOR : Exp3 Altered & Dynamic JSON Stores</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b0f19;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .cad-top-bar {
+      height: 54px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .top-bar-left, .top-bar-right { display: flex; align-items: center; gap: 20px; }
+    .app-identity { display: flex; align-items: center; gap: 12px; }
+    .cad-logo-mark { color: #38bdf8; }
+    .system-title { font-size: 14px; font-weight: 700; color: #f8fafc; letter-spacing: 0.05em; }
+    .system-subtitle { font-size: 11px; color: #64748b; font-family: monospace; display: block; }
+    .app-nav-tabs { display: flex; gap: 6px; }
+    .nav-tab {
+      padding: 4px 10px; font-size: 12px; font-weight: 600; color: #94a3b8; text-decoration: none;
+      border: 1px solid transparent; border-radius: 4px;
+    }
+    .nav-tab.active { background: #1e293b; color: #38bdf8; border-color: #334155; }
+    .system-hud { display: flex; align-items: center; gap: 12px; }
+    .hud-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: monospace; }
+    .hud-label { color: #64748b; }
+    .hud-val { color: #38bdf8; font-weight: 700; }
+    .hud-val.text-green { color: #10b981; }
+    .hud-val.text-amber { color: #f59e0b; }
+    .theme-selector { display: flex; gap: 4px; }
+    .theme-btn {
+      padding: 3px 8px; font-size: 11px; background: #1e293b; color: #94a3b8; border: 1px solid #334155;
+      border-radius: 3px; cursor: pointer;
+    }
+    .theme-btn.active { background: #38bdf8; color: #0b0f19; font-weight: 700; }
+    .cad-bottom-strip {
+      height: 38px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 12px;
+      font-family: monospace;
+      color: #64748b;
+    }
+    .strip-left, .strip-right { display: flex; align-items: center; gap: 12px; }
+    .strip-status-indicator { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    .cad-workspace-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      height: calc(1080px - 54px - 38px);
+    }
+    .cad-dock {
+      width: 420px;
+      background: #0f172a;
+      border-right: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .cad-dock-right {
+      border-right: none;
+      border-left: 1px solid #1e293b;
+      width: 440px;
+    }
+    .dock-panel {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      padding: 14px;
+    }
+    .dock-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1f2937;
+      padding-bottom: 8px;
+    }
+    .panel-title { font-size: 13px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+    .panel-badge {
+      font-size: 11px; font-family: monospace; padding: 2px 6px; border-radius: 3px;
+      background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-label { font-size: 12px; font-weight: 600; color: #cbd5e1; display: flex; justify-content: space-between; }
+    .field-hint { font-size: 10.5px; color: #64748b; font-family: monospace; }
+    .form-input, .form-select {
+      height: 34px; background: #0b0f19; border: 1px solid #334155; border-radius: 3px;
+      padding: 0 10px; font-size: 13px; color: #f8fafc; outline: none; width: 100%;
+    }
+    .btn-submit-booking {
+      width: 100%; height: 38px; border: none; border-radius: 3px; font-weight: 700;
+      font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .cad-viewport {
+      flex: 1;
+      background: #090d16;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .param-ribbon {
+      height: 48px;
+      background: #111827;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 24px;
+      font-size: 13px;
+    }
+    .ribbon-item { display: flex; align-items: center; gap: 8px; color: #94a3b8; }
+    .ribbon-val {
+      font-family: monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.1);
+      padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .telemetry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric-badge {
+      background: #0b0f19; border: 1px solid #1e293b; border-radius: 4px; padding: 10px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .metric-label { font-size: 11px; color: #64748b; font-family: monospace; text-transform: uppercase; }
+    .metric-value { font-size: 18px; font-weight: 700; color: #f8fafc; font-family: monospace; }
+    .metric-value.highlight-green { color: #10b981; }
+    .metric-value.highlight-amber { color: #f59e0b; }
+    .reg-id-badge {
+      font-family: monospace; font-size: 11px; padding: 2px 6px; border-radius: 3px;
+      background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .editor-wrapper {
+      flex: 1; display: flex; flex-direction: column; background: #0d1117; margin: 16px;
+      border: 1px solid #21262d; border-radius: 6px; overflow: hidden; font-family: "Consolas", monospace;
+    }
+    .editor-header {
+      height: 42px; background: #161b22; border-bottom: 1px solid #21262d; display: flex;
+      align-items: center; padding: 0 16px; gap: 12px;
+    }
+    .editor-tab {
+      background: #0d1117; color: #e6edf3; padding: 6px 14px; font-size: 13px;
+      border-top: 2px solid #38bdf8; border-radius: 4px 4px 0 0;
+    }
+    .editor-body { flex: 1; padding: 20px; color: #e6edf3; font-size: 14px; line-height: 1.6; overflow-y: auto; }
+    .ln { color: #484f58; width: 30px; display: inline-block; text-align: right; margin-right: 16px; user-select: none; }
+    .prop { color: #7ee787; } .str { color: #a5d6ff; } .num { color: #79c0ff; } .kw { color: #ff7b72; font-weight: bold; }
+  </style>
+</head>
+<body class="cad-app-shell">
+  <header class="cad-top-bar">
+    <div class="top-bar-left">
+      <div class="app-identity">
+        <svg class="cad-logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="1"/>
+          <path d="M7 2v20M17 2v20M2 7h20M2 17h20" stroke-width="0.75" stroke-dasharray="2 2"/>
+          <circle cx="12" cy="12" r="5" stroke-width="1.5"/>
+        </svg>
+        <div class="app-title-group">
+          <span class="system-title">CODE EDITOR : Exp3 Altered & Dynamic JSON Stores</span>
+          <span class="system-subtitle">EXP 3 DUAL STORAGE ARCHITECTURE</span>
+        </div>
+      </div>
+      <div class="app-nav-tabs">
+        <span class="nav-tab ">Exp 1</span>
+        <span class="nav-tab ">Exp 2</span>
+        <span class="nav-tab active">Exp 3</span>
+        <span class="nav-tab ">Exp 4 (Combined)</span>
+      </div>
+    </div>
+    <div class="top-bar-right">
+      <div class="system-hud">
+        <div class="hud-item"><span class="hud-label">FILES</span><span class="hud-val">altered_bookings.json + bookings.json</span></div>
+        <div class="hud-item"><span class="hud-label">DOMAIN</span><span class="hud-val text-amber">dininghall.studio</span></div>
+      </div>
+      <div class="theme-selector">
+        <button class="theme-btn active">Dark</button>
+        <button class="theme-btn">Light</button>
+        <button class="theme-btn">Blueprint</button>
+      </div>
+    </div>
+  </header>
+
+  
+  <div style="flex:1; display:flex; gap:16px; padding:16px; overflow:hidden;">
+    <div class="editor-wrapper" style="flex:1; margin:0;">
+      <div class="editor-header">
+        <div class="editor-tab">Exp3/altered_bookings.json</div>
+        <span style="font-size: 12px; color: #8b949e;">Dynamic Properties Schema Store</span>
+      </div>
+      <div class="editor-body">
+        <div><span class="ln">1</span>[</div>
+        <div><span class="ln">2</span>  {</div>
+        <div><span class="ln">3</span>    <span class="prop">"reqId"</span>: <span class="str">"REQ-1001"</span>,</div>
+        <div><span class="ln">4</span>    <span class="prop">"customProperties"</span>: {</div>
+        <div><span class="ln">5</span>      <span class="prop">"Catering Tier"</span>: <span class="str">"Executive Silver"</span>,</div>
+        <div><span class="ln">6</span>      <span class="prop">"Event Type"</span>: <span class="str">"Annual Tech Gala"</span>,</div>
+        <div><span class="ln">7</span>      <span class="prop">"VIP Access"</span>: <span class="str">"All Access Tier 1"</span></div>
+        <div><span class="ln">8</span>    }</div>
+        <div><span class="ln">9</span>  }</div>
+        <div><span class="ln">10</span>]</div>
+      </div>
+    </div>
+    <div class="editor-wrapper" style="flex:1; margin:0;">
+      <div class="editor-header">
+        <div class="editor-tab">Exp3/bookings.json</div>
+        <span style="font-size: 12px; color: #8b949e;">Altered Records &amp; New Exp 3 Creations</span>
+      </div>
+      <div class="editor-body">
+        <div><span class="ln">1</span>[</div>
+        <div><span class="ln">2</span>  {</div>
+        <div><span class="ln">3</span>    <span class="prop">"reqId"</span>: <span class="str">"REQ-1001"</span>,</div>
+        <div><span class="ln">4</span>    <span class="prop">"name"</span>: <span class="str">"Ishan Timalsina"</span>,</div>
+        <div><span class="ln">5</span>    <span class="prop">"phone"</span>: <span class="str">"9876543210"</span>,</div>
+        <div><span class="ln">6</span>    <span class="prop">"date"</span>: <span class="str">"2026-11-28"</span>,</div>
+        <div><span class="ln">7</span>    <span class="prop">"day"</span>: <span class="str">"Saturday"</span>,</div>
+        <div><span class="ln">8</span>    <span class="prop">"hallDimension"</span>: <span class="str">"24m × 20m"</span>,</div>
+        <div><span class="ln">9</span>    <span class="prop">"hallWidth"</span>: <span class="num">24</span>,</div>
+        <div><span class="ln">10</span>    <span class="prop">"hallLength"</span>: <span class="num">20</span>,</div>
+        <div><span class="ln">11</span>    <span class="prop">"tables"</span>: <span class="num">12</span>,</div>
+        <div><span class="ln">12</span>    <span class="prop">"chairs"</span>: <span class="num">6</span>,</div>
+        <div><span class="ln">13</span>    <span class="prop">"totalChairs"</span>: <span class="num">72</span>,</div>
+        <div><span class="ln">14</span>    <span class="prop">"isAltered"</span>: <span class="kw">true</span>,</div>
+        <div><span class="ln">15</span>    <span class="prop">"updatedAt"</span>: <span class="str">"2026-11-19T22:35:00.000Z"</span></div>
+        <div><span class="ln">16</span>  }</div>
+        <div><span class="ln">17</span>]</div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="cad-bottom-strip">
+    <div class="strip-left">
+      <span class="strip-status-indicator"></span>
+      <span class="strip-text">CAD WORKSTATION ENGINE: CONNECTED</span>
+      <span class="strip-sep">|</span>
+      <span class="strip-text">DOMAIN: <strong>dininghall.studio</strong></span>
+      <span class="strip-sep">|</span>
+      <span class="strip-text">STRICT ZERO-VIBE-CODING COMPLIANT</span>
+    </div>
+    <div class="strip-right">
+      <span class="strip-link" style="color:#64748b;">Privacy Policy</span>
+      <span class="strip-link" style="color:#64748b;">Terms &amp; Conditions</span>
+    </div>
+  </footer>
+</body>
+</html>
